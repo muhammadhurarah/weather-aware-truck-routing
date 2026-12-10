@@ -74,8 +74,10 @@ TEMPLATES = [
 
 # --- Database: PostgreSQL by default. DATABASE_URL (hosting) wins over DB_* variables.
 # DB_ENGINE=sqlite is supported only for quick local experiments and the test-suite.
-if env("DATABASE_URL"):
-    DATABASES = {"default": dj_database_url.parse(env("DATABASE_URL"), conn_max_age=600, conn_health_checks=True)}
+# Vercel's Neon integration may prefix its variables with the connection name (e.g. STORAGE_DATABASE_URL).
+_DB_URL = next((env(n) for n in ("DATABASE_URL", "STORAGE_DATABASE_URL", "POSTGRES_URL", "STORAGE_POSTGRES_URL") if env(n)), "")
+if _DB_URL:
+    DATABASES = {"default": dj_database_url.parse(_DB_URL, conn_max_age=600, conn_health_checks=True)}
 elif env("DB_ENGINE", "postgres") == "sqlite":
     DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "db.sqlite3"}}
 else:
