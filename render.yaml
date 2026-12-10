@@ -10,8 +10,7 @@ services:
     rootDir: backend
     plan: free
     buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
-    preDeployCommand: python manage.py migrate --noinput
-    startCommand: gunicorn config.wsgi:application --workers 2 --timeout 120
+    startCommand: python manage.py migrate --noinput && gunicorn config.wsgi:application --workers 2 --timeout 120
     healthCheckPath: /api/schema/
     envVars:
       - key: DJANGO_SETTINGS_MODULE
