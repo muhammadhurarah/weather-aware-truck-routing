@@ -2,9 +2,22 @@
 from django.core.exceptions import ImproperlyConfigured
 
 from .base import *  # noqa: F401,F403
-from .base import SECRET_KEY, env_bool, env_list
+from .base import SECRET_KEY, env, env_bool, env_list
 
 DEBUG = False
+
+# Vercel: accept the deployment's own hostnames automatically, and serve the few static files (admin, API docs)
+# straight from the installed apps, since serverless deploys have no collectstatic step.
+if env("VERCEL"):  # noqa: F405
+    for _var in ("VERCEL_URL", "VERCEL_BRANCH_URL", "VERCEL_PROJECT_PRODUCTION_URL"):
+        if env(_var) and env(_var) not in ALLOWED_HOSTS:  # noqa: F405
+            ALLOWED_HOSTS.append(env(_var))  # noqa: F405
+    WHITENOISE_USE_FINDERS = True
+    STORAGES = {
+        "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+        "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+    }
+
 if not SECRET_KEY:
     raise ImproperlyConfigured("SECRET_KEY must be set in production.")
 if not ALLOWED_HOSTS:  # noqa: F405
