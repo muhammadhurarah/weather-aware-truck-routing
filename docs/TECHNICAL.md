@@ -166,6 +166,8 @@ External HTTP is mocked at the boundary in tests (`responses`); no test needs a 
 
 ## Deployment
 
+**Backend → Vercel** (live): root directory `backend`; Vercel's Django preset serves `config/wsgi.py` (no rewrites in `backend/vercel.json`). Set `SECRET_KEY`, `DATABASE_URL` (Neon), `GEOAPIFY_API_KEY`, `CORS_ALLOWED_ORIGINS`. Vercel hostnames are added to `ALLOWED_HOSTS` automatically. Migrations: `core/migrate_on_start.MigrateOnStartMiddleware` runs `migrate` once per instance on its first request (Postgres advisory lock; `RUN_MIGRATIONS_ON_START=0` disables).
+
 **Backend → Render** (Blueprint in `render.yaml`: web service + managed PostgreSQL):
 1. Push the repo to GitHub → Render → *New → Blueprint* → pick the repo.
 2. Set secrets in the dashboard: `GEOAPIFY_API_KEY`, `FRONTEND_URL`, `CORS_ALLOWED_ORIGINS` (your frontend URL), and adjust `ALLOWED_HOSTS` / `CSRF_TRUSTED_ORIGINS` to the Render hostname.
@@ -182,4 +184,4 @@ See [`METHODOLOGY.md` §10](METHODOLOGY.md). Most important: **routes are not tr
 
 ## Status
 
-Verified in development: backend tests (164), frontend tests (50), production build, a full backend request against the **live Open-Meteo API** earlier with a local stand-in for the since-replaced routing provider), CORS preflight, and migrations + the whole backend suite on PostgreSQL 18. Also verified live with real keys: Geoapify geocoding, 3 distinct truck routes with step-based ETAs, live weather per checkpoint ETA, the 0–48 h forecast endpoint and tile access. **Not verified here:** the rendered map in a real browser and any hosted deployment — nothing has been deployed yet.
+Verified in development: backend tests (164), frontend tests (50), production build, a full backend request against the **live Open-Meteo API** earlier with a local stand-in for the since-replaced routing provider), CORS preflight, and migrations + the whole backend suite on PostgreSQL 18. Also verified live with real keys: Geoapify geocoding, 3 distinct truck routes with step-based ETAs, live weather per checkpoint ETA, the 0–48 h forecast endpoint and tile access. **Deployed** on Vercel (frontend https://weatherroute-app.vercel.app, API https://weather-aware-truck-routing-six-rosy.vercel.app). **Not verified here:** the responsive/dark-theme UI at phone and tablet widths in a real browser.

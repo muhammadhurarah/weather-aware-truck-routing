@@ -21,8 +21,8 @@ export default function ForecastPanel({ forecastQuery, layer, onLayerChange, hou
   return (
     <section aria-labelledby="forecast-heading" className="card space-y-4 p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="forecast-heading" className="text-base font-semibold text-navy-900">Weather forecast · trip corridor</h2>
-        <button type="button" onClick={onToggleVisible} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50" aria-pressed={visible}>
+        <h2 id="forecast-heading" className="text-base font-semibold text-ink">Weather forecast · trip corridor</h2>
+        <button type="button" onClick={onToggleVisible} className={`press inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium ${visible ? 'border-teal-brand bg-teal-50 text-teal-900' : 'border-slate-200 text-slate-600 hover:border-slate-300 hover:bg-slate-50'}`} aria-pressed={visible}>
           {visible ? <Eye aria-hidden className="h-3.5 w-3.5" /> : <EyeOff aria-hidden className="h-3.5 w-3.5" />} Heatmap {visible ? 'on' : 'off'}
         </button>
       </div>
@@ -32,7 +32,7 @@ export default function ForecastPanel({ forecastQuery, layer, onLayerChange, hou
           const Icon = ICONS[k]
           const active = layer === k
           return (
-            <button key={k} type="button" role="radio" aria-checked={active} onClick={() => onLayerChange(k)} className={`flex min-w-0 items-center justify-center gap-1.5 rounded-lg border px-2 py-2.5 text-sm font-medium transition ${active ? 'border-teal-brand bg-teal-50 text-teal-900' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}`}>
+            <button key={k} type="button" role="radio" aria-checked={active} onClick={() => onLayerChange(k)} className={`press flex h-11 min-w-0 items-center justify-center gap-1.5 rounded-lg border px-2 text-sm font-medium ${active ? 'border-teal-brand bg-teal-50 font-semibold text-teal-900 shadow-sm' : 'border-slate-200 text-slate-600 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-800'}`}>
               <Icon aria-hidden className="h-4 w-4 shrink-0" /> <span className="truncate">{WEATHER_LAYERS[k].label}</span>
             </button>
           )

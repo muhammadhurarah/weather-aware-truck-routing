@@ -19,16 +19,16 @@ function RouteCard({ route, selected, onSelect }) {
       type="button"
       onClick={() => onSelect(route.id)}
       aria-pressed={selected}
-      className={`card w-full p-4 text-left transition focus-visible:outline-2 ${selected ? 'ring-2 ring-offset-1' : 'hover:border-slate-300'}`}
+      className={`card press w-full p-4 text-left focus-visible:outline-2 ${selected ? 'ring-2 ring-offset-2 ring-offset-surface' : 'hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md'}`}
       style={selected ? { '--tw-ring-color': routeColor(route.index) } : undefined}
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="flex items-center gap-2">
           <span aria-hidden className="h-3 w-8 rounded-full" style={{ background: routeColor(route.index) }} />
-          <h3 className="font-semibold text-navy-900">{route.name}</h3>
+          <h3 className="font-semibold text-ink">{route.name}</h3>
         </div>
         {route.is_recommended && (
-          <span className="inline-flex items-center gap-1 rounded-full bg-teal-700 px-2 py-0.5 text-xs font-semibold text-white">
+          <span className="inline-flex items-center gap-1 rounded-full bg-teal-700 px-2 py-0.5 text-xs font-semibold text-on-brand">
             <Award aria-hidden className="h-3 w-3" /> Recommended
           </span>
         )}

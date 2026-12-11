@@ -12,7 +12,7 @@ function StopsList({ route }) {
   if (!route?.stops?.length) return null
   return (
     <section className="card p-4" aria-label="Planned rest and fuel stops">
-      <h3 className="font-semibold text-navy-900">Planned stops</h3>
+      <h3 className="font-semibold text-ink">Planned stops</h3>
       <p className="mt-0.5 text-xs text-slate-500">Simplified US hours-of-service simulation; ETAs and weather include these stops.</p>
       <ul className="mt-3 divide-y divide-slate-100 text-sm">
         {route.stops.map((s, i) => {

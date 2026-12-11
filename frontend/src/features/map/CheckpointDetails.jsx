@@ -19,10 +19,10 @@ export default function CheckpointDetails({ checkpoint, onClose }) {
     <aside aria-label="Checkpoint details" className="card absolute bottom-3 left-3 z-10 max-h-[calc(100%-1.5rem)] w-[min(20rem,calc(100%-1.5rem))] overflow-y-auto p-3 text-sm shadow-lg">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <h3 className="font-semibold text-navy-900">{title}</h3>
+          <h3 className="font-semibold text-ink">{title}</h3>
           <p className="text-xs text-slate-500">{formatMiles(checkpoint.distance_miles)} from origin · ETA {formatDateTime(checkpoint.eta)}</p>
         </div>
-        <button type="button" onClick={onClose} aria-label="Close checkpoint details" className="-mr-1 -mt-1 shrink-0 rounded-md p-2 text-slate-500 hover:bg-slate-100"><X aria-hidden className="h-4 w-4" /></button>
+        <button type="button" onClick={onClose} aria-label="Close checkpoint details" className="press -mr-1 -mt-1 shrink-0 rounded-md p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-800"><X aria-hidden className="h-4 w-4" /></button>
       </div>
       {w.available ? (
         <dl className="mt-2 divide-y divide-slate-100">

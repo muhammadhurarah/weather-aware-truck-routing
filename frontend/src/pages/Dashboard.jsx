@@ -58,8 +58,8 @@ export default function Dashboard() {
       <Header status={status} />
       {/* Below lg both columns dissolve (`contents`) into one stack ordered: form, map, forecast slider, routes, details —
           so the slider sits right under the map it controls. From lg up it is a sidebar + map layout. */}
-      <main className="mx-auto grid w-full max-w-[1600px] flex-1 grid-cols-1 gap-5 px-4 py-5 sm:px-6 lg:grid-cols-[22rem_minmax(0,1fr)] xl:grid-cols-[24rem_minmax(0,1fr)]">
-        <div className="max-lg:contents lg:max-h-[calc(100vh-5.5rem)] lg:space-y-5 lg:overflow-y-auto lg:pr-1">
+      <main className="mx-auto grid w-full max-w-[1600px] flex-1 grid-cols-1 items-start gap-4 px-3 py-4 sm:gap-5 sm:px-6 sm:py-5 lg:grid-cols-[22rem_minmax(0,1fr)] xl:grid-cols-[24rem_minmax(0,1fr)]">
+        <div className="max-lg:contents lg:sticky lg:top-[5.25rem] lg:max-h-[calc(100dvh-6.5rem)] lg:space-y-5 lg:self-start lg:overflow-y-auto lg:overscroll-contain lg:rounded-2xl">
           <div className="min-w-0 space-y-5 max-lg:order-1">
             <RouteForm onSubmit={mutation.mutate} isLoading={mutation.isPending} />
             {mutation.isError && <Alert tone="error" title="Could not analyze routes">{errorMessage(mutation.error)}</Alert>}
@@ -71,8 +71,8 @@ export default function Dashboard() {
         </div>
 
         <div className="min-w-0 max-lg:contents lg:space-y-5">
-          <section ref={mapRef} aria-label="Map" className="card min-w-0 scroll-mt-3 overflow-hidden max-lg:order-2">
-            <div className="h-[60svh] min-h-[20rem] max-h-[44rem] lg:h-[62vh] lg:max-h-none">
+          <section ref={mapRef} aria-label="Map" className="card min-w-0 scroll-mt-20 overflow-hidden max-lg:order-2">
+            <div className="h-[55svh] min-h-[18rem] max-h-[40rem] sm:h-[60svh] lg:h-[calc(100dvh-12rem)] lg:min-h-[28rem] lg:max-h-[52rem]">
               {HAS_MAP_KEY ? (
                 <Suspense fallback={<div className="flex h-full items-center justify-center"><Spinner className="h-6 w-6 text-teal-700" /></div>}>
                   <MapPanel
@@ -101,8 +101,8 @@ export default function Dashboard() {
               <section aria-labelledby="detail-heading" className="card space-y-4 p-4 sm:p-5">
                 <div className="flex flex-wrap items-center gap-2">
                   <span aria-hidden className="h-3 w-8 rounded-full" style={{ background: routeColor(selectedRoute.index) }} />
-                  <h2 id="detail-heading" className="text-base font-semibold text-navy-900">{selectedRoute.name} details</h2>
-                  {selectedRoute.is_recommended && <span className="rounded-full bg-teal-700 px-2 py-0.5 text-xs font-semibold text-white">Recommended</span>}
+                  <h2 id="detail-heading" className="text-base font-semibold text-ink">{selectedRoute.name} details</h2>
+                  {selectedRoute.is_recommended && <span className="ml-auto rounded-full bg-teal-700 px-2.5 py-0.5 text-xs font-semibold text-on-brand">Recommended</span>}
                 </div>
                 <Suspense fallback={<Spinner className="h-5 w-5 text-teal-700" />}><RiskBreakdown route={selectedRoute} interval={analysis.checkpoint_interval_miles} /></Suspense>
               </section>

@@ -17,13 +17,13 @@ export default function ForecastSlider({ hour, onChange, maxHour, departure }) {
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-        <label htmlFor="forecast-hour" className="text-sm font-semibold text-navy-900">Forecast time</label>
-        <span className="rounded-full bg-navy-900 px-2.5 py-0.5 text-xs font-semibold text-white" aria-live="polite">
+        <label htmlFor="forecast-hour" className="text-sm font-semibold text-ink">Forecast time</label>
+        <span className="rounded-full bg-navy-900 px-2.5 py-1 text-xs font-semibold tabular-nums text-on-brand dark:bg-teal-50 dark:text-teal-900" aria-live="polite">
           {hour === 0 ? 'Departure' : `+${hour} h`} · {formatDateTime(when)}
         </span>
       </div>
       <div className="mt-2 flex items-center gap-3">
-        <button type="button" onClick={() => setPlaying((p) => !p)} aria-label={playing ? 'Pause forecast animation' : 'Play forecast animation'} disabled={max === 0} className="shrink-0 rounded-full border border-slate-200 p-2.5 text-navy-900 hover:bg-slate-50 disabled:opacity-40">
+        <button type="button" onClick={() => setPlaying((p) => !p)} aria-label={playing ? 'Pause forecast animation' : 'Play forecast animation'} disabled={max === 0} className={`press flex h-10 w-10 shrink-0 items-center justify-center rounded-full border disabled:opacity-40 ${playing ? 'border-teal-brand bg-teal-50 text-teal-900' : 'border-slate-200 text-ink hover:border-teal-brand hover:text-teal-brand'}`}>
           {playing ? <Pause aria-hidden className="h-4 w-4" /> : <Play aria-hidden className="h-4 w-4" />}
         </button>
         <input id="forecast-hour" type="range" min={0} max={max} step={1} value={Math.min(hour, max)} disabled={max === 0} onChange={(e) => onChange(Number(e.target.value))} className="h-6 w-full min-w-0 cursor-pointer touch-pan-y accent-teal-700" aria-valuetext={`${hour} hours after departure`} />
