@@ -13,6 +13,8 @@ if env("VERCEL"):  # noqa: F405
         if env(_var) and env(_var) not in ALLOWED_HOSTS:  # noqa: F405
             ALLOWED_HOSTS.append(env(_var))  # noqa: F405
     WHITENOISE_USE_FINDERS = True
+    if env("RUN_MIGRATIONS_ON_START", "1") == "1":
+        MIDDLEWARE = ["core.migrate_on_start.MigrateOnStartMiddleware", *MIDDLEWARE]  # noqa: F405
     STORAGES = {
         "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
         "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
